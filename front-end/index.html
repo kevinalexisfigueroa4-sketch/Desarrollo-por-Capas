@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Academica - Arquitectura por Capas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-content">
+            <div>
+                <h1>Sistema de Gestion Academica</h1>
+                <p class="subtitle">Arquitectura por Capas · Cliente Web + Spring Boot + PostgreSQL</p>
+            </div>
+            <div class="health-box">
+                <span id="health-indicator" class="health-badge checking">Verificando API...</span>
+                <button type="button" id="btn-check-health" class="btn btn-secondary btn-sm">Verificar /health</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="alert-box" class="alert hidden" role="alert"></div>
+
+        <nav class="tabs" aria-label="Modulos principales">
+            <button type="button" class="tab-btn active" data-tab="aprendices">Aprendices</button>
+            <button type="button" class="tab-btn" data-tab="programas">Programas</button>
+        </nav>
+
+        <!-- SECCION APRENDICES -->
+        <section id="tab-aprendices" class="tab-panel active">
+            <div class="grid-layout">
+                <div class="card">
+                    <h2 id="titulo-form-aprendiz">Registrar Aprendiz</h2>
+                    <form id="form-aprendiz">
+                        <input type="hidden" id="aprendiz-id">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="aprendiz-documento">Documento *</label>
+                                <input type="text" id="aprendiz-documento" required placeholder="Ej: 1005123456">
+                            </div>
+                            <div class="form-group">
+                                <label for="aprendiz-estado">Estado *</label>
+                                <select id="aprendiz-estado" required>
+                                    <option value="activo">Activo</option>
+                                    <option value="inactivo">Inactivo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="aprendiz-nombres">Nombres *</label>
+                                <input type="text" id="aprendiz-nombres" required placeholder="Ej: Laura Camila">
+                            </div>
+                            <div class="form-group">
+                                <label for="aprendiz-apellidos">Apellidos *</label>
+                                <input type="text" id="aprendiz-apellidos" required placeholder="Ej: Gomez Perez">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="aprendiz-correo">Correo *</label>
+                                <input type="email" id="aprendiz-correo" required placeholder="correo@ejemplo.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="aprendiz-telefono">Telefono</label>
+                                <input type="text" id="aprendiz-telefono" placeholder="Ej: 3001234567">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="aprendiz-fecha">Fecha de nacimiento</label>
+                                <input type="date" id="aprendiz-fecha">
+                            </div>
+                            <div class="form-group">
+                                <label for="aprendiz-ciudad">Ciudad</label>
+                                <input type="text" id="aprendiz-ciudad" placeholder="Ej: Bogota">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="btn-guardar-aprendiz">Guardar Aprendiz</button>
+                            <button type="button" class="btn btn-secondary hidden" id="btn-cancelar-aprendiz">Cancelar edicion</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Listado de Aprendices</h2>
+                        <div class="search-bar">
+                            <input type="text" id="buscar-aprendiz" placeholder="Buscar por nombre, apellido o documento...">
+                            <button type="button" id="btn-buscar-aprendiz" class="btn btn-primary btn-sm">Buscar</button>
+                            <button type="button" id="btn-limpiar-aprendiz" class="btn btn-secondary btn-sm">Limpiar</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Documento</th>
+                                    <th>Nombre completo</th>
+                                    <th>Correo</th>
+                                    <th>Ciudad</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-aprendices">
+                                <tr>
+                                    <td colspan="7" class="empty-state">Cargando aprendices...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCION PROGRAMAS -->
+        <section id="tab-programas" class="tab-panel">
+            <div class="grid-layout">
+                <div class="card">
+                    <h2 id="titulo-form-programa">Registrar Programa</h2>
+                    <form id="form-programa">
+                        <input type="hidden" id="programa-id">
+
+                        <div class="form-group">
+                            <label for="programa-nombre">Nombre del programa *</label>
+                            <input type="text" id="programa-nombre" required placeholder="Ej: Analisis y Desarrollo de Software">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="programa-codigo">Codigo *</label>
+                                <input type="text" id="programa-codigo" required placeholder="Ej: ADSO-228118">
+                            </div>
+                            <div class="form-group">
+                                <label for="programa-nivel">Nivel *</label>
+                                <select id="programa-nivel" required>
+                                    <option value="Tecnico">Tecnico</option>
+                                    <option value="Tecnologo">Tecnologo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="programa-duracion">Duracion (meses) *</label>
+                                <input type="number" id="programa-duracion" min="1" required placeholder="Ej: 24">
+                            </div>
+                            <div class="form-group">
+                                <label for="programa-estado">Estado *</label>
+                                <select id="programa-estado" required>
+                                    <option value="activo">Activo</option>
+                                    <option value="inactivo">Inactivo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="btn-guardar-programa">Guardar Programa</button>
+                            <button type="button" class="btn btn-secondary hidden" id="btn-cancelar-programa">Cancelar edicion</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Listado de Programas</h2>
+                        <div class="search-bar">
+                            <input type="text" id="buscar-programa" placeholder="Buscar por nombre, codigo o nivel...">
+                            <button type="button" id="btn-buscar-programa" class="btn btn-primary btn-sm">Buscar</button>
+                            <button type="button" id="btn-limpiar-programa" class="btn btn-secondary btn-sm">Limpiar</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Codigo</th>
+                                    <th>Nombre</th>
+                                    <th>Nivel</th>
+                                    <th>Duracion</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-programas">
+                                <tr>
+                                    <td colspan="7" class="empty-state">Cargando programas...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
