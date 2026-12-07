@@ -209,3 +209,21 @@ Para detener los contenedores sin perder los datos (gracias al volumen `postgres
 ```bash
 docker compose down
 ```
+
+---
+
+## 8. Evidencias de Funcionamiento
+
+Las capturas de verificación se encuentran en la carpeta `evidencias/`:
+
+1. **Contenedor de PostgreSQL en ejecución (`docker ps`):**
+   ![Contenedor PostgreSQL corriendo](evidencias/01_docker_postgresql_corriendo.png)
+2. **Respuesta del endpoint `GET /health`:**
+   ![Endpoint Health](evidencias/02_endpoint_health.png)
+3. **Creación y listado de aprendices desde el cliente web:**
+   ![Creación de aprendices](evidencias/03_cliente_web_creacion_aprendices.png)
+4. **Edición de aprendiz y búsqueda personalizada (`@Query`):**
+   ![Edición y búsqueda](evidencias/04_edicion_y_busqueda_aprendiz.png)
+5. **Persistencia verificada directamente en PostgreSQL:**
+   ![Verificación en PostgreSQL](evidencias/05_verificacion_postgresql.png)
+
